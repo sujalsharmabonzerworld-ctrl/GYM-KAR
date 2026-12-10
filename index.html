@@ -1,2 +1,414 @@
-<link rel="stylesheet" href="styles.css">
-<script src="app.js" defer></script>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b0a">
+<title>GYMKER | Train With Intent</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+ --bg:#090b0a;--panel:#141a15;--line:#29352b;
+ --lime:#c7ff35;--white:#f4f7f1;--muted:#9aa49b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font-family:'DM Sans',Arial,sans-serif}
+button{font:inherit;cursor:pointer}
+.shell{max-width:1150px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;background:#090b0aee;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:10}
+nav{height:72px;display:flex;align-items:center;justify-content:space-between}
+.logo{font:900 32px 'Barlow Condensed',sans-serif;color:white;text-decoration:none}
+.logo span{color:var(--lime)}
+.navlinks{display:flex;gap:8px}
+.navlinks button{border:0;background:none;color:#b9c2b9;padding:10px 13px;border-radius:9px;font-size:12px;font-weight:800}
+.navlinks button.active,.navlinks button:hover{background:#20291e;color:var(--lime)}
+.menu{display:none;background:#1b231c;border:1px solid var(--line);color:white;padding:9px;border-radius:9px}
+main{padding-top:30px;padding-bottom:70px}
+.view{display:none}
+.view.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}
+.eyebrow{color:var(--lime);font-size:11px;font-weight:900;letter-spacing:2px}
+h1{font:900 clamp(48px,7vw,78px)/.95 'Barlow Condensed',sans-serif;margin:15px 0}
+h1 em{color:var(--lime);font-style:normal}
+h2{font:800 34px 'Barlow Condensed',sans-serif;margin:5px 0}
+h3{font:700 24px 'Barlow Condensed',sans-serif;margin:8px 0}
+.lead{color:#aeb8ae;line-height:1.7;max-width:650px;font-size:14px}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:25px;align-items:center;padding:20px 0 30px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{background:var(--lime);color:#111;padding:12px 17px;border:0;border-radius:10px;font-weight:900}
+.btn.secondary{background:#202820;color:white;border:1px solid var(--line)}
+.btn:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.coach{min-height:290px;position:relative;overflow:hidden;border:1px solid #394637;border-radius:23px;background:linear-gradient(145deg,#1c291e,#111612);padding:22px;display:flex;align-items:end}
+.coach:before{content:"";position:absolute;width:230px;height:230px;border-radius:50%;background:#c7ff351b;right:-40px;top:-40px}
+.coach-copy{position:relative;z-index:2;max-width:180px}
+.coach-copy h2{font-size:38px}
+.coach-copy p{font-size:12px;color:#bdc7bd;line-height:1.6}
+.mascot{position:absolute;right:8px;bottom:0;font-size:145px;filter:drop-shadow(0 10px 15px #0008)}
+.strip{display:flex;gap:13px;align-items:center;padding:15px;background:#171e18;border:1px solid var(--line);border-radius:15px;margin:20px 0 30px}
+.strip .emoji{font-size:28px}
+.strip p{font-size:12px;color:var(--muted);margin:5px 0 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:38px 0 17px;gap:15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.card{background:linear-gradient(145deg,#171e18,#101411);border:1px solid var(--line);border-radius:17px;padding:18px;transition:.2s}
+.card:hover{border-color:#6b8941;transform:translateY(-3px)}
+.day{cursor:pointer;min-height:155px;position:relative;overflow:hidden}
+.day:after{content:attr(data-emoji);position:absolute;right:10px;bottom:-10px;font-size:65px;opacity:.14}
+.day small{color:var(--lime);font-weight:900;letter-spacing:1px}
+.day p{font-size:12px;color:var(--muted)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{background:#293329;color:#d4dfd2;padding:6px 9px;border-radius:20px;font-size:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:#131914;border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat strong{display:block;font:800 30px 'Barlow Condensed';color:var(--lime)}
+.stat span{font-size:11px;color:var(--muted)}
+.track{height:7px;background:#293329;border-radius:20px;margin:12px 0;overflow:hidden}
+.fill{height:100%;background:var(--lime);transition:width .2s}
+.tabs,.filters{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}
+.tabs button,.filters button{background:#171e18;border:1px solid var(--line);color:white;padding:9px 13px;border-radius:9px;font-size:11px;font-weight:800}
+.tabs button.active,.filters button.active{background:var(--lime);color:#111}
+.split{display:grid;grid-template-columns:1fr 290px;gap:15px}
+.workout-list{display:grid;gap:9px}
+.workout-item{display:flex;align-items:center;gap:12px;padding:14px;background:#141a15;border:1px solid var(--line);border-radius:13px}
+.workout-item input{accent-color:var(--lime);width:18px;height:18px}
+.workout-item strong{font-size:13px;display:block}
+.workout-item small{color:var(--muted);font-size:11px}
+.workout-item.done{opacity:.5}
+.workout-item.done strong{text-decoration:line-through}
+.exercise-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.visual{height:100px;border-radius:12px;background:radial-gradient(circle,#34452b,#192019);display:grid;place-items:center;font-size:43px;margin-bottom:12px}
+.exercise-card p{font-size:11px;color:var(--muted);line-height:1.5}
+.exercise-card h3{margin:5px 0}
+.exercise-meta{font-size:10px;color:#d1ddcd;background:#293329;padding:6px 8px;border-radius:7px;display:inline-block;margin:3px}
+.notice{font-size:11px;color:#929e91;line-height:1.6;margin-top:20px}
+footer{border-top:1px solid var(--line);padding:25px 0;color:#899389;font-size:11px}
+@media(max-width:760px){
+ .hero{grid-template-columns:1fr}
+ .grid,.exercise-grid{grid-template-columns:repeat(2,1fr)}
+ .split{grid-template-columns:1fr}
+ .menu{display:block}
+ .navlinks{display:none;position:absolute;top:71px;left:0;right:0;background:#0c100d;padding:15px;flex-direction:column}
+ .navlinks.open{display:flex}
+ .navlinks button{text-align:left}
+}
+@media(max-width:480px){
+ .shell{padding:0 14px}
+ .grid,.exercise-grid{grid-template-columns:1fr}
+ .stats{gap:6px}
+ .stat{padding:11px}
+ .stat strong{font-size:24px}
+ .mascot{font-size:120px}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="shell">
+  <nav>
+   <a href="#home" class="logo">GYMKER<span>.</span></a>
+   <div class="navlinks" id="navlinks">
+    <button class="active" data-view="home">HOME</button>
+    <button data-view="split">6-DAY SPLIT</button>
+    <button data-view="exercises">EXERCISES</button>
+    <button data-view="progress">MY PROGRESS</button>
+   </div>
+   <button class="menu" id="menu">☰</button>
+  </nav>
+ </div>
+</header>
+
+<main class="shell">
+
+<section class="view active" id="home">
+ <div class="hero">
+  <div>
+   <div class="eyebrow">YOUR TRAINING. YOUR RULES.</div>
+   <h1>BUILD STRONG.<br><em>STAY CONSISTENT.</em></h1>
+   <p class="lead">Your personal training space. Follow your workout split, explore exercises and track your progress with Gymker.</p>
+   <div class="actions">
+    <button class="btn" data-go="split">START TRAINING ↗</button>
+    <button class="btn secondary" data-go="exercises">EXPLORE EXERCISES</button>
+   </div>
+  </div>
+  <div class="coach">
+   <div class="coach-copy">
+    <div class="eyebrow">YOUR GYMKER GUIDE</div>
+    <h2>SUJAL<span style="color:var(--lime)">.</span></h2>
+    <p>"Show up. Focus on form. Get stronger every session."</p>
+    <span class="tag">COACH MODE: ON</span>
+   </div>
+   <div class="mascot">💪</div>
+  </div>
+ </div>
+
+ <div class="strip"><div class="emoji">🔥</div><div><strong>Sujal says</strong><p>Welcome to Gymker! Warm up properly and make every rep count.</p></div></div>
+ <div class="section-head"><div><div class="eyebrow">YOUR WEEK</div><h2>6-DAY TRAINING SPLIT</h2></div></div>
+ <div class="grid" id="homeDays"></div>
+ <div class="section-head"><h2>YOUR ACTIVITY</h2></div>
+ <div class="stats">
+  <div class="stat"><strong id="homeDone">0</strong><span>Completed exercises</span></div>
+  <div class="stat"><strong id="homePct">0%</strong><span>Plan completion</span></div>
+  <div class="stat"><strong>6 DAYS</strong><span>Weekly split</span></div>
+ </div>
+ <div class="track"><div class="fill" id="homeFill" style="width:0%"></div></div>
+ <p class="notice">This is a starter workout template. Adjust training volume to your experience and recovery. Stop exercising if you feel pain.</p>
+</section>
+
+<section class="view" id="split">
+ <div class="eyebrow">MONDAY TO SATURDAY</div>
+ <h1>THE <em>6-DAY SPLIT.</em></h1>
+ <p class="lead">Three sessions repeated twice per week. Select a day to open its workout checklist.</p>
+ <div class="strip"><div class="emoji">🧠</div><div><strong>Sujal says</strong><p>Recovery, sleep and nutrition are part of your training.</p></div></div>
+ <div class="grid" id="splitDays"></div>
+ <div class="card" style="margin-top:15px"><div class="eyebrow">SUNDAY</div><h2>REST & RECOVER 🧘</h2><p class="lead">Take a rest day and prepare for the next week.</p></div>
+</section>
+
+<section class="view" id="workout">
+ <div class="eyebrow" id="workoutEyebrow">YOUR PROGRAM</div>
+ <h1 id="workoutTitle">WORKOUT <em>DAY.</em></h1>
+ <p class="lead" id="workoutFocus"></p>
+ <div class="tabs" id="dayTabs"></div>
+ <div class="strip"><div class="emoji">💪</div><div><strong>Sujal says</strong><p>Warm up first. Use a weight you can control. Tick exercises as you finish them.</p></div></div>
+ <div class="split">
+  <div>
+   <div class="section-head"><h2 id="exerciseCount">EXERCISES</h2><span class="tag" id="dayCount">0/0 DONE</span></div>
+   <div class="track"><div class="fill" id="dayFill"></div></div>
+   <div class="workout-list" id="workoutList"></div>
+  </div>
+  <div class="card">
+   <div class="eyebrow">SUJAL'S CHECKLIST</div><h2>TRAIN SMART.</h2>
+   <p class="lead">• Warm up for 5–10 minutes.<br>• Use warm-up sets before heavy lifts.<br>• Rest between sets.<br>• Keep your technique controlled.</p>
+   <button class="btn secondary" id="resetDay">RESET THIS DAY</button>
+  </div>
+ </div>
+</section>
+
+<section class="view" id="exercises">
+ <div class="eyebrow">MOVE BETTER / GET STRONGER</div>
+ <h1>EXERCISE <em>LIBRARY.</em></h1>
+ <p class="lead">Explore movements included in your Gymker workout split.</p>
+ <div class="strip"><div class="emoji">🏋️</div><div><strong>Sujal says</strong><p>Learn the movement before increasing the weight.</p></div></div>
+ <div class="filters" id="filters"></div>
+ <div class="exercise-grid" id="exerciseGrid"></div>
+</section>
+
+<section class="view" id="progress">
+ <div class="eyebrow">CONSISTENCY BUILDS RESULTS</div>
+ <h1>YOUR <em>PROGRESS.</em></h1>
+ <p class="lead">Your exercise checkmarks are saved in this browser.</p>
+ <div class="stats">
+  <div class="stat"><strong id="progressDone">0</strong><span>Completed</span></div>
+  <div class="stat"><strong id="progressLeft">0</strong><span>Remaining</span></div>
+  <div class="stat"><strong id="progressPct">0%</strong><span>Completion</span></div>
+ </div>
+ <div class="section-head"><h2>WEEKLY OVERVIEW</h2></div>
+ <div class="card" id="progressDays"></div>
+ <div class="actions"><button class="btn secondary" id="clearProgress">CLEAR ALL PROGRESS</button></div>
+ <p class="notice">Progress is saved locally in this browser. Switching devices or clearing browser data may remove it.</p>
+</section>
+
+</main>
+
+<footer><div class="shell">© 2026 GYMKER. TRAIN WITH INTENT.</div></footer>
+
+<script>
+(function(){
+'use strict';
+
+const split=[
+ {day:'Monday',slug:'monday',muscles:['Chest','Biceps'],emoji:'🏋️',focus:'Push strength + arm work'},
+ {day:'Tuesday',slug:'tuesday',muscles:['Back','Triceps'],emoji:'🦍',focus:'Back thickness + triceps'},
+ {day:'Wednesday',slug:'wednesday',muscles:['Legs','Shoulders'],emoji:'🦵',focus:'Lower body + shoulder strength'},
+ {day:'Thursday',slug:'thursday',muscles:['Chest','Biceps'],emoji:'💥',focus:'Second weekly chest + biceps session'},
+ {day:'Friday',slug:'friday',muscles:['Back','Triceps'],emoji:'⚡',focus:'Second weekly back + triceps session'},
+ {day:'Saturday',slug:'saturday',muscles:['Legs','Shoulders'],emoji:'🔥',focus:'Second weekly legs + shoulders session'}
+];
+
+const workouts={
+ Chest:[
+  ['Barbell Bench Press','3 sets × 6–10 reps','Compound'],
+  ['Incline Dumbbell Press','3 sets × 8–12 reps','Compound'],
+  ['Machine Chest Fly','2 sets × 12–15 reps','Isolation'],
+  ['Push-ups','2 sets × AMRAP','Bodyweight']
+ ],
+ Biceps:[
+  ['EZ-Bar Curl','3 sets × 8–12 reps','Isolation'],
+  ['Incline Dumbbell Curl','2 sets × 10–12 reps','Isolation'],
+  ['Hammer Curl','2 sets × 10–15 reps','Isolation']
+ ],
+ Back:[
+  ['Lat Pulldown','3 sets × 8–12 reps','Compound'],
+  ['Chest-Supported Row','3 sets × 8–12 reps','Compound'],
+  ['Seated Cable Row','2 sets × 10–12 reps','Compound'],
+  ['Straight-Arm Pulldown','2 sets × 12–15 reps','Isolation']
+ ],
+ Triceps:[
+  ['Cable Triceps Pushdown','3 sets × 10–15 reps','Isolation'],
+  ['Overhead Cable Extension','2 sets × 10–15 reps','Isolation'],
+  ['Close-Grip Push-up','2 sets × AMRAP','Bodyweight']
+ ],
+ Legs:[
+  ['Squat or Hack Squat','3 sets × 6–10 reps','Compound'],
+  ['Romanian Deadlift','3 sets × 8–12 reps','Compound'],
+  ['Leg Press','2 sets × 10–15 reps','Compound'],
+  ['Leg Curl','2 sets × 10–15 reps','Isolation'],
+  ['Calf Raise','3 sets × 12–20 reps','Isolation']
+ ],
+ Shoulders:[
+  ['Seated Dumbbell Shoulder Press','3 sets × 8–12 reps','Compound'],
+  ['Dumbbell Lateral Raise','3 sets × 12–20 reps','Isolation'],
+  ['Reverse Pec Deck','2 sets × 12–15 reps','Isolation']
+ ]
+};
+
+const $=id=>document.getElementById(id);
+const total=split.reduce((n,d)=>n+d.muscles.reduce((x,m)=>x+workouts[m].length,0),0);
+
+function readProgress(){
+ try{
+  const value=JSON.parse(localStorage.getItem('gymkerDone')||'[]');
+  return Array.isArray(value)?value:[];
+ }catch(error){return []}
+}
+function saveProgress(value){
+ try{localStorage.setItem('gymkerDone',JSON.stringify(value))}
+ catch(error){console.warn('Progress could not be saved.',error)}
+}
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function exercisesFor(day){
+ return day.muscles.flatMap(m=>workouts[m].map((w,i)=>({
+  name:w[0],sets:w[1],type:w[2],muscle:m,
+  id:day.slug+'-'+m+'-'+i
+ })));
+}
+function dayCard(day){
+ return `<article class="card day" data-day="${day.slug}" data-emoji="${day.emoji}" tabindex="0" role="button">
+ <small>${day.day.toUpperCase()}</small><h3>${day.muscles.join(' + ')}</h3>
+ <p>${day.focus}</p><div class="tags">${day.muscles.map(m=>`<span class="tag">${m}</span>`).join('')}</div></article>`;
+}
+function showView(name){
+ if(!$ (name))name='home';
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===name));
+ document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===name||(name==='workout'&&b.dataset.view==='split')));
+ const nav=$('navlinks');if(nav)nav.classList.remove('open');
+ try{history.replaceState(null,'','#'+(name==='workout'?'split':name))}catch(e){}
+ if(name==='home')renderHomeStats();
+ if(name==='progress')renderProgress();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderHomeStats(){
+ const done=readProgress(),pct=Math.round(done.length/total*100);
+ $('homeDone').textContent=done.length;
+ $('homePct').textContent=pct+'%';
+ $('homeFill').style.width=pct+'%';
+}
+function openWorkout(slug){
+ const day=split.find(d=>d.slug===slug);if(!day)return;
+ renderWorkout(day);showView('workout');
+}
+function renderWorkout(day){
+ const items=exercisesFor(day),done=readProgress();
+ const count=items.filter(x=>done.includes(x.id)).length;
+ $('workoutEyebrow').textContent='YOUR PROGRAM / '+day.day.toUpperCase();
+ $('workoutTitle').innerHTML=escapeHTML(day.day.toUpperCase())+' <em>WORKOUT.</em>';
+ $('workoutFocus').textContent=day.focus;
+ $('exerciseCount').textContent=items.length+' MOVEMENTS';
+ $('dayCount').textContent=count+'/'+items.length+' DONE';
+ $('dayFill').style.width=(count/items.length*100)+'%';
+ $('dayTabs').innerHTML=split.map(d=>`<button type="button" data-open-day="${d.slug}" class="${d.slug===day.slug?'active':''}">${d.day.slice(0,3).toUpperCase()}</button>`).join('');
+ $('workoutList').innerHTML=items.map(x=>`
+ <label class="workout-item ${done.includes(x.id)?'done':''}">
+ <input type="checkbox" data-check="${x.id}" ${done.includes(x.id)?'checked':''}>
+ <span style="flex:1"><strong>${escapeHTML(x.name)}</strong><small>${escapeHTML(x.muscle)} · ${escapeHTML(x.sets)} · ${escapeHTML(x.type)}</small></span>
+ </label>`).join('');
+
+ document.querySelectorAll('[data-check]').forEach(input=>{
+  input.addEventListener('change',()=>{
+   let current=readProgress();
+   current=input.checked?[...new Set([...current,input.dataset.check])]:current.filter(x=>x!==input.dataset.check);
+   saveProgress(current);renderWorkout(day);
+  });
+ });
+ $('resetDay').onclick=()=>{
+  saveProgress(readProgress().filter(id=>!id.startsWith(day.slug+'-')));
+  renderWorkout(day);
+ };
+}
+function icon(m){
+ return m==='Chest'?'🏋️':m==='Back'?'🦍':m==='Biceps'?'💪':m==='Triceps'?'⚡':m==='Legs'?'🦵':'🔥';
+}
+const allExercises=Object.entries(workouts).flatMap(([muscle,items])=>items.map(w=>({muscle,name:w[0],sets:w[1],type:w[2]})));
+function renderExercises(filter){
+ const list=filter==='All'?allExercises:allExercises.filter(x=>x.muscle===filter);
+ $('exerciseGrid').innerHTML=list.map(x=>`
+ <article class="card exercise-card">
+ <div class="visual">${icon(x.muscle)}</div>
+ <div class="eyebrow">${x.muscle.toUpperCase()}</div>
+ <h3>${escapeHTML(x.name)}</h3>
+ <p>Keep your core braced and use a controlled range of motion. Avoid swinging or bouncing.</p>
+ <span class="exercise-meta">${escapeHTML(x.sets)}</span>
+ <span class="exercise-meta">${escapeHTML(x.type)}</span>
+ </article>`).join('')||'<div class="card">No exercises found.</div>';
+}
+function renderProgress(){
+ const done=readProgress(),pct=Math.round(done.length/total*100);
+ $('progressDone').textContent=done.length;
+ $('progressLeft').textContent=Math.max(0,total-done.length);
+ $('progressPct').textContent=pct+'%';
+ $('progressDays').innerHTML=split.map(d=>{
+  const ids=exercisesFor(d).map(x=>x.id);
+  const count=ids.filter(id=>done.includes(id)).length;
+  return `<div style="margin:14px 0">
+   <div style="display:flex;justify-content:space-between;font-size:12px"><strong>${d.day}</strong><span>${count}/${ids.length}</span></div>
+   <div class="track"><div class="fill" style="width:${count/ids.length*100}%"></div></div>
+  </div>`;
+ }).join('');
+}
+
+function init(){
+ $('homeDays').innerHTML=split.map(dayCard).join('');
+ $('splitDays').innerHTML=split.map(dayCard).join('');
+ const muscles=['All','Chest','Back','Biceps','Triceps','Legs','Shoulders'];
+ $('filters').innerHTML=muscles.map((m,i)=>`<button type="button" data-filter="${m}" class="${i===0?'active':''}">${m}</button>`).join('');
+ renderExercises('All');renderHomeStats();renderProgress();
+}
+
+document.addEventListener('click',event=>{
+ const go=event.target.closest('[data-go]');
+ if(go){showView(go.dataset.go);return}
+ const nav=event.target.closest('[data-view]');
+ if(nav){showView(nav.dataset.view);return}
+ const day=event.target.closest('[data-day]');
+ if(day){openWorkout(day.dataset.day);return}
+ const tab=event.target.closest('[data-open-day]');
+ if(tab){openWorkout(tab.dataset.openDay);return}
+ const filter=event.target.closest('[data-filter]');
+ if(filter){
+  document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b===filter));
+  renderExercises(filter.dataset.filter);
+ }
+});
+document.addEventListener('keydown',event=>{
+ if((event.key==='Enter'||event.key===' ')&&event.target.matches('[data-day]')){
+  event.preventDefault();openWorkout(event.target.dataset.day);
+ }
+});
+$('menu').addEventListener('click',()=> $('navlinks').classList.toggle('open'));
+$('clearProgress').addEventListener('click',()=>{
+ if(confirm('Clear all saved Gymker progress?')){
+  saveProgress([]);renderProgress();renderHomeStats();
+ }
+});
+
+init();
+const initial=location.hash.replace('#','');
+if(['home','split','exercises','progress'].includes(initial))showView(initial);
+})();
+</script>
+</body>
+</html>
