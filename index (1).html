@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090909" />
+  <title>GYMKER — Train Hard. Have Fun.</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap');
+    :root{--bg:#090909;--panel:#141414;--panel2:#1b1b1b;--line:#292929;--text:#f5f5f5;--muted:#a1a1a1;--lime:#c7ff35;--orange:#ff7548;--purple:#a78bfa}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:radial-gradient(#777 0.6px,transparent .6px);background-size:18px 18px;z-index:-1}
+    .wrap{width:min(1160px,92%);margin:auto}.topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand{font:900 34px 'Barlow Condensed',sans-serif;letter-spacing:1px}.brand span{color:var(--lime)}.top-tag{font-size:11px;letter-spacing:1.5px;color:var(--lime);border:1px solid #52651e;padding:8px 12px;border-radius:30px;font-weight:800}
+    .hero{padding:64px 0 44px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}.eyebrow{color:var(--lime);font-size:12px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase}
+    h1{font:900 clamp(64px,9vw,112px)/.86 'Barlow Condensed',sans-serif;margin:17px 0 20px;letter-spacing:-2px;text-transform:uppercase}h1 em{font-style:normal;color:var(--lime)}
+    .hero p{max-width:570px;color:#bcbcbc;line-height:1.7;font-size:15px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.btn{border:0;border-radius:10px;padding:13px 19px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:.2s}.btn:hover{transform:translateY(-3px)}.btn-primary{background:var(--lime);color:#111}.btn-ghost{border:1px solid #444;color:white;background:#151515}
+    .hero-art{min-height:300px;position:relative;display:grid;place-items:center}.orbit{width:280px;height:280px;border:1px dashed #515151;border-radius:50%;position:absolute;animation:spin 22s linear infinite}.orbit:before,.orbit:after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:var(--lime);top:35px;left:25px}.orbit:after{background:var(--orange);top:auto;left:auto;right:18px;bottom:42px}.mascot{font-size:150px;filter:drop-shadow(0 15px 25px #000);animation:bounce 2.8s ease-in-out infinite;z-index:1}.float{position:absolute;font-size:32px;animation:float 3s ease-in-out infinite}.f1{top:24px;right:22px}.f2{bottom:22px;left:15px;animation-delay:.8s}.f3{top:48%;left:0;animation-delay:1.2s}.sticker{position:absolute;right:0;bottom:28px;background:var(--orange);color:#111;font-weight:900;font-size:12px;padding:10px 14px;border-radius:9px;transform:rotate(-8deg);box-shadow:5px 5px 0 #74321f}
+    @keyframes spin{to{transform:rotate(360deg)}}@keyframes bounce{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-13px) rotate(4deg)}}@keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-12px) rotate(8deg)}}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 58px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px 20px}.stat strong{display:block;font:800 31px 'Barlow Condensed';color:var(--lime)}.stat span{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:20px}.section-head h2{font:800 42px 'Barlow Condensed';margin:5px 0 0;text-transform:uppercase}.section-head p{color:var(--muted);font-size:13px;margin:0}
+    .days{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin:22px 0 16px}.day-btn{background:#151515;color:#aaa;border:1px solid #303030;border-radius:12px;padding:13px 6px;cursor:pointer;font-weight:800;transition:.2s}.day-btn small{display:block;font-size:10px;font-weight:500;margin-top:4px;color:#777}.day-btn:hover{border-color:var(--lime);color:white}.day-btn.active{background:var(--lime);border-color:var(--lime);color:#111;box-shadow:0 5px 22px #c7ff3526}.day-btn.active small{color:#333}
+    .workout-panel{background:linear-gradient(145deg,#191919,#101010);border:1px solid #333;border-radius:18px;padding:25px;position:relative;overflow:hidden}.workout-panel:after{content:"GYMKER";position:absolute;right:-7px;top:0;font:900 92px 'Barlow Condensed';color:#ffffff06;pointer-events:none}.workout-top{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:1}.workout-top h3{font:800 34px 'Barlow Condensed';margin:0;text-transform:uppercase}.muscle-tags{display:flex;gap:7px;flex-wrap:wrap}.tag{font-size:11px;font-weight:800;padding:7px 10px;border-radius:30px;background:#2b3515;color:var(--lime)}.tag.alt{background:#39251e;color:#ff9a78}
+    .progress-wrap{margin:19px 0 22px;display:flex;align-items:center;gap:12px;color:#aaa;font-size:12px}.progress{height:7px;background:#303030;border-radius:10px;flex:1;overflow:hidden}.progress>div{height:100%;width:0;background:var(--lime);border-radius:10px;transition:width .3s}.exercise-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;position:relative;z-index:1}.exercise{display:flex;align-items:center;gap:12px;background:#202020;border:1px solid #303030;padding:14px;border-radius:12px;transition:.2s}.exercise.done{border-color:#718f23;background:#202719}.exercise input{accent-color:var(--lime);width:18px;height:18px;cursor:pointer;flex-shrink:0}.exercise .emoji{font-size:26px}.exercise strong{display:block;font-size:13px}.exercise small{display:block;color:#999;font-size:11px;margin-top:4px}.exercise.done strong{text-decoration:line-through;color:#9aa77c}.rest-note{margin-top:15px;color:#999;font-size:12px;line-height:1.6}
+    .note{margin:25px 0 70px;background:#151515;border:1px solid #333;border-left:4px solid var(--orange);border-radius:12px;padding:17px 19px;color:#aaa;font-size:13px;line-height:1.65}.note strong{color:white}.footer{border-top:1px solid var(--line);padding:24px 0 35px;color:#777;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.footer b{color:var(--lime)}
+    @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:45px}.hero-art{min-height:235px;grid-row:1}.mascot{font-size:120px}.orbit{width:220px;height:220px}.sticker{right:8%}.stats{margin-bottom:42px}.section-head{display:block}.section-head p{margin-top:8px}.days{grid-template-columns:repeat(3,1fr)}.exercise-list{grid-template-columns:1fr}.workout-panel{padding:18px}.workout-top{align-items:flex-start;flex-direction:column}.topbar{height:68px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="topbar wrap">
+    <div class="brand">GYM<span>KER</span> 💪</div>
+    <div class="top-tag">⚡ TEST BUILD / 01</div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Your training playground · 6 day split</div>
+        <h1>Train hard.<br><em>Play harder.</em></h1>
+        <p>Welcome to Gymker — your fun, no-nonsense workout zone. Pick a training day, follow the exercises, tick them off and keep showing up. Stronger every session. 🏋️</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#training">LET'S WORK OUT <span>↘</span></a><button class="btn btn-ghost" onclick="resetDay()">↻ Reset today's ticks</button></div>
+      </div>
+      <div class="hero-art" aria-label="Fun gym mascot illustration">
+        <div class="orbit"></div><div class="float f1">🔥</div><div class="float f2">⚡</div><div class="float f3">💥</div>
+        <div class="mascot">🏋️‍♂️</div><div class="sticker">NO EXCUSES! 😤</div>
+      </div>
+    </section>
+    <section class="stats" aria-label="Workout plan summary">
+      <div class="stat"><strong>6 DAYS</strong><span>Weekly training</span></div>
+      <div class="stat"><strong>2×</strong><span>Each muscle / week</span></div>
+      <div class="stat"><strong>1 DAY</strong><span>Rest & recover</span></div>
+    </section>
+    <section id="training">
+      <div class="section-head"><div><div class="eyebrow">Choose your day</div><h2>The weekly grind 🗓️</h2></div><p>Same 3-day split, repeated twice.</p></div>
+      <nav class="days" aria-label="Training days">
+        <button class="day-btn active" data-day="0" onclick="showDay(0)">MON <small>Chest + Biceps</small></button>
+        <button class="day-btn" data-day="1" onclick="showDay(1)">TUE <small>Back + Triceps</small></button>
+        <button class="day-btn" data-day="2" onclick="showDay(2)">WED <small>Legs + Shoulders</small></button>
+        <button class="day-btn" data-day="3" onclick="showDay(3)">THU <small>Chest + Biceps</small></button>
+        <button class="day-btn" data-day="4" onclick="showDay(4)">FRI <small>Back + Triceps</small></button>
+        <button class="day-btn" data-day="5" onclick="showDay(5)">SAT <small>Legs + Shoulders</small></button>
+      </nav>
+      <div class="workout-panel">
+        <div class="workout-top"><h3 id="day-title">Monday — Chest & Biceps</h3><div class="muscle-tags" id="muscle-tags"><span class="tag">CHEST</span><span class="tag alt">BICEPS</span></div></div>
+        <div class="progress-wrap"><span id="progress-label">0 / 6 completed</span><div class="progress"><div id="progress-bar"></div></div><span id="progress-percent">0%</span></div>
+        <div class="exercise-list" id="exercise-list"></div>
+        <div class="rest-note">⏱️ Rest around 60–120 seconds between sets. Choose a weight you can control with clean form.</div>
+      </div>
+      <div class="note"><strong>🧪 Testing version:</strong> This is a sample workout layout for the Gymker website. The weekly split is repeated twice, so each listed muscle group is trained two times per week. Exercise selection, sets and reps are starter examples and can be customised.</div>
+    </section>
+  </main>
+  <footer class="footer wrap"><span>© 2026 <b>GYMKER</b> · Built to move.</span><span>Sunday = Rest, recover & recharge 💤</span></footer>
+  <script>
+    const plans = [
+      {day:'Monday',title:'Chest & Biceps',tags:['CHEST','BICEPS'],items:[['🏋️','Barbell Bench Press','3 sets · 8–10 reps'],['🪽','Incline Dumbbell Press','3 sets · 10–12 reps'],['🤜','Cable Chest Fly','2 sets · 12–15 reps'],['💪','EZ-Bar Biceps Curl','3 sets · 8–12 reps'],['🔁','Incline Dumbbell Curl','2 sets · 10–12 reps'],['🎯','Hammer Curl','2 sets · 12 reps']]},
+      {day:'Tuesday',title:'Back & Triceps',tags:['BACK','TRICEPS'],items:[['🧗','Lat Pulldown','3 sets · 8–12 reps'],['🚣','Seated Cable Row','3 sets · 10–12 reps'],['🦍','Chest-Supported Row','2 sets · 10–12 reps'],['💥','Cable Triceps Pushdown','3 sets · 10–12 reps'],['🙌','Overhead Cable Extension','2 sets · 10–12 reps'],['🔥','Rope Triceps Extension','2 sets · 12–15 reps']]},
+      {day:'Wednesday',title:'Legs & Shoulders',tags:['LEGS','SHOULDERS'],items:[['🦵','Barbell Squat','3 sets · 6–10 reps'],['🛷','Leg Press','3 sets · 10–12 reps'],['🦿','Seated Leg Curl','3 sets · 10–15 reps'],['🏋️','Seated Shoulder Press','3 sets · 8–12 reps'],['🪽','Dumbbell Lateral Raise','3 sets · 12–15 reps'],['🎯','Rear Delt Fly','2 sets · 12–15 reps']]},
+      {day:'Thursday',title:'Chest & Biceps',tags:['CHEST','BICEPS'],items:[['🏋️','Incline Barbell Press','3 sets · 8–10 reps'],['🪽','Flat Dumbbell Press','3 sets · 10–12 reps'],['🤜','Pec Deck Fly','2 sets · 12–15 reps'],['💪','Preacher Curl','3 sets · 10–12 reps'],['🔁','Cable Biceps Curl','2 sets · 12–15 reps'],['🎯','Hammer Curl','2 sets · 10–12 reps']]},
+      {day:'Friday',title:'Back & Triceps',tags:['BACK','TRICEPS'],items:[['🧗','Assisted Pull-Up / Pull-Up','3 sets · 6–10 reps'],['🚣','One-Arm Dumbbell Row','3 sets · 10–12 reps'],['🦍','Straight-Arm Pulldown','2 sets · 12–15 reps'],['💥','Close-Grip Bench Press','3 sets · 8–10 reps'],['🙌','Overhead Dumbbell Extension','2 sets · 10–12 reps'],['🔥','Cable Pushdown','2 sets · 12–15 reps']]},
+      {day:'Saturday',title:'Legs & Shoulders',tags:['LEGS','SHOULDERS'],items:[['🦵','Romanian Deadlift','3 sets · 8–10 reps'],['🛷','Hack Squat','3 sets · 10–12 reps'],['🦿','Leg Extension','2 sets · 12–15 reps'],['🏋️','Machine Shoulder Press','3 sets · 10–12 reps'],['🪽','Cable Lateral Raise','3 sets · 12–15 reps'],['🎯','Reverse Pec Deck','2 sets · 12–15 reps']]}
+    ];
+    let activeDay = 0;
+    const completed = {};
+    function showDay(index){
+      activeDay=index;
+      document.querySelectorAll('.day-btn').forEach((b,i)=>b.classList.toggle('active',i===index));
+      const plan=plans[index];
+      document.getElementById('day-title').textContent=plan.day+' — '+plan.title;
+      document.getElementById('muscle-tags').innerHTML=plan.tags.map((t,i)=>`<span class="tag ${i?'alt':''}">${t}</span>`).join('');
+      const done=completed[index]||[];
+      document.getElementById('exercise-list').innerHTML=plan.items.map((item,i)=>`<label class="exercise ${done.includes(i)?'done':''}"><input type="checkbox" ${done.includes(i)?'checked':''} onchange="toggleExercise(${index},${i},this.checked)"><span class="emoji">${item[0]}</span><span><strong>${item[1]}</strong><small>${item[2]}</small></span></label>`).join('');
+      updateProgress();
+    }
+    function toggleExercise(day,index,isDone){
+      completed[day]=completed[day]||[];
+      completed[day]=isDone?[...new Set([...completed[day],index])]:completed[day].filter(x=>x!==index);
+      showDay(day);
+    }
+    function updateProgress(){
+      const count=(completed[activeDay]||[]).length,total=plans[activeDay].items.length,pct=Math.round(count/total*100);
+      document.getElementById('progress-label').textContent=`${count} / ${total} completed`;
+      document.getElementById('progress-percent').textContent=pct+'%';
+      document.getElementById('progress-bar').style.width=pct+'%';
+    }
+    function resetDay(){completed[activeDay]=[];showDay(activeDay)}
+    showDay(0);
+  </script>
+</body>
+</html>
