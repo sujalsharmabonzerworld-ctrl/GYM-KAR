@@ -16,7 +16,7 @@ a{color:inherit;text-decoration:none}p{color:var(--mute);margin:0 0 14px}
 header{position:sticky;top:0;z-index:5;background:#080a09f2;border-bottom:1px solid var(--line)}
 header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:68px;flex-wrap:wrap}
 .brand{font-size:32px;margin:0}.brand b{color:var(--lime)}
-nav{display:flex;gap:4px}nav a{padding:8px 14px;border-radius:8px;color:var(--mute);font-weight:700}
+nav{display:flex;gap:4px;flex-wrap:wrap}nav a{padding:8px 9px;border-radius:8px;color:var(--mute);font-weight:700}
 nav a.on{background:var(--lime);color:#10130d}
 #menu{display:none}
 main{padding:28px 0 60px;min-height:80vh}#app{animation:in .25s}@keyframes in{from{opacity:0;transform:translateY(8px)}}
@@ -45,6 +45,9 @@ video{width:100%;border-radius:16px}
 .bar{height:9px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 12px}.bar i{display:block;height:100%;background:var(--lime);transition:width .5s}
 .big{font-size:56px;color:var(--lime)}
 .dots{display:grid;grid-template-columns:repeat(7,24px);gap:6px}.dots i{height:24px;border-radius:5px;background:var(--line)}.dots i.on{background:var(--lime)}
+textarea{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px}
+.set{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}.set input:not([type=checkbox]){width:90px}
+.set.done{border-left:4px solid var(--lime);padding-left:8px}
 @media(max-width:800px){.hero,.two{grid-template-columns:1fr}.stage svg,.stage img{height:430px}#menu{display:block}nav{display:none;width:100%;flex-direction:column;padding-bottom:12px}nav.open{display:flex}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -213,12 +216,7 @@ $('#menu').onclick=()=>$('#nav').classList.toggle('open');
 addEventListener('hashchange',route);
 route();
 })();
- <style>
-nav{flex-wrap:wrap}nav a{padding:8px 9px}
-textarea{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px}
-.set{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}.set input:not([type=checkbox]){width:90px}
-.set.done{border-left:4px solid var(--lime);padding-left:8px}
-</style>
+</script>
 <script>
 (()=>{
 'use strict';
@@ -358,7 +356,6 @@ app.addEventListener('click',e=>{
 addEventListener('hashchange',render);
 render();
 })();
-</script>
 </script>
 </body>
 </html>
